@@ -1,0 +1,8 @@
+:root {
+  --mint-verde-principal: #359F82; /* Logo, ícone, destaques. Texto apenas >= 24 px (3,3:1 sobre branco) */
+  --mint-verde-profundo: #28765F; /* Links, botões, texto verde (5,5:1 sobre branco) */
+  --mint-verde-suave: #E8F4EF; /* Fundos de cards */
+  --mint-branco: #FFFFFF; /* Superfícies */
+  --mint-off-white: #F7FAF8; /* Fundo da página */
+  --mint-texto-escuro: #17231E; /* Texto, modo escuro (15,4:1 sobre off-white) */
+}
