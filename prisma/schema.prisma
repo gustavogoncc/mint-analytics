@@ -19,6 +19,8 @@ model UserProfile {
   sectors            Sector[]
   categories         Category[]
   transactions       Transaction[]
+  recurringRules     RecurringRule[]
+  budgets            MonthlyBudget[]
 
   @@map("user_profiles")
 }
@@ -31,6 +33,7 @@ model Sector {
   createdAt DateTime   @default(now())
   user      UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
   categories Category[]
+  budgets    MonthlyBudget[]
 
   @@unique([id, userId])
   @@unique([userId, name])
@@ -48,6 +51,7 @@ model Category {
   user      UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
   sector    Sector?     @relation(fields: [sectorId, userId], references: [id, userId], onDelete: Restrict)
   transactions Transaction[]
+  recurringRules RecurringRule[]
 
   @@unique([id, userId])
   @@unique([userId, sectorId, name])
@@ -69,8 +73,63 @@ model Transaction {
   updatedAt   DateTime     @updatedAt
   user        UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
   category    Category?    @relation(fields: [categoryId, userId], references: [id, userId], onDelete: Restrict)
+  recurringOccurrence RecurringOccurrence?
 
   @@index([userId, date])
   @@index([userId, type, date])
   @@map("transactions")
+}
+
+model RecurringRule {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  categoryId  String?  @db.Uuid
+  description String   @db.VarChar(160)
+  amount      Decimal  @db.Decimal(14, 2)
+  type        String   @db.VarChar(10)
+  frequency   String   @db.VarChar(10)
+  interval    Int      @default(1)
+  startDate   DateTime @db.Date
+  nextDate    DateTime @db.Date
+  endDate     DateTime? @db.Date
+  status      String   @default("ACTIVE") @db.VarChar(10)
+  createdAt   DateTime @default(now())
+  user        UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    Category? @relation(fields: [categoryId, userId], references: [id, userId], onDelete: Restrict)
+  occurrences RecurringOccurrence[]
+
+  @@index([userId, status, nextDate])
+  @@map("recurring_rules")
+}
+
+model RecurringOccurrence {
+  id            String   @id @default(uuid()) @db.Uuid
+  recurringRuleId String @db.Uuid
+  scheduledDate DateTime @db.Date
+  transactionId String?  @unique @db.Uuid
+  status        String   @default("GENERATED") @db.VarChar(12)
+  createdAt     DateTime @default(now())
+  rule          RecurringRule @relation(fields: [recurringRuleId], references: [id], onDelete: Cascade)
+  transaction   Transaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@unique([recurringRuleId, scheduledDate])
+  @@index([recurringRuleId, scheduledDate])
+  @@map("recurring_occurrences")
+}
+
+model MonthlyBudget {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  sectorId  String   @db.Uuid
+  month     Int
+  year      Int
+  amount    Decimal  @db.Decimal(14, 2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sector    Sector @relation(fields: [sectorId, userId], references: [id, userId], onDelete: Restrict)
+
+  @@unique([userId, sectorId, month, year])
+  @@index([userId, year, month])
+  @@map("monthly_budgets")
 }

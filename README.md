@@ -44,6 +44,10 @@ Nunca use prefixo `NEXT_PUBLIC_` para segredos ou URLs de banco.
 - Criação de setores e categorias em `/sectors`.
 - Painel com saldo consolidado, entradas e saídas do mês e lançamentos recentes.
 - Gráfico de entradas e saídas dos últimos seis meses, distribuição mensal de despesas por setor/categoria e histórico recente detalhado.
+- Recorrências semanais, mensais e anuais com intervalo, pausa, retomada, cancelamento e geração manual idempotente de lançamentos pendentes vencidos.
+- Orçamentos mensais por setor, com progresso calculado a partir das despesas concluídas.
+- Relatórios mensais com comparação contra o mês anterior e distribuição por setor/categoria.
+- Insights determinísticos de resultado mensal, concentração por setor, compromissos recorrentes e limites de orçamento.
 - Assistente flutuante local com respostas por regras para dúvidas frequentes e consultas de totais mensais por categoria/setor; não usa API externa nem envia dados para terceiros.
 
-Recorrências, orçamentos, relatórios analíticos e insights ainda não estão implementados. n8n e integrações de IA externa não são necessários para o assistente inicial.
+n8n e integrações de IA externa não são necessários para o assistente inicial. A geração de recorrências é manual nesta versão; não há agendamento automático em segundo plano.

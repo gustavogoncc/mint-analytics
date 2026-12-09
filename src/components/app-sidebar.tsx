@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowDownUp, BarChart3, Bell, CircleHelp, LayoutDashboard,
-  LogOut, MessageCircle, Settings2, Tags, Wallet, WalletCards,
+  Lightbulb, LogOut, MessageCircle, Settings2, Tags, Wallet, WalletCards,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { signOut } from "@/app/actions/auth";
@@ -13,11 +13,12 @@ const sections: { title: string; links: NavEntry[] }[] = [
   { title: "ORGANIZAÇÃO", links: [
     { label: "Lançamentos", icon: ArrowDownUp, href: "/transactions" },
     { label: "Setores e categorias", icon: Tags, href: "/sectors" },
-    { label: "Recorrências", icon: WalletCards },
-    { label: "Orçamentos", icon: Wallet },
+    { label: "Recorrências", icon: WalletCards, href: "/recurring" },
+    { label: "Orçamentos", icon: Wallet, href: "/budgets" },
   ] },
   { title: "ANÁLISE", links: [
-    { label: "Relatórios", icon: BarChart3 },
+    { label: "Relatórios", icon: BarChart3, href: "/reports" },
+    { label: "Insights", icon: Lightbulb, href: "/insights" },
     { label: "Assistente", icon: MessageCircle, href: "/assistant" },
   ] },
 ];
@@ -27,9 +28,8 @@ export function AppSidebar({ profileName }: { profileName: string }) {
 
   return (
     <aside className="sidebar">
-      <Link href="/dashboard" className="brand" aria-label="Mint Analytics, início">
+      <Link href="/dashboard" className="brand" aria-label="MINT, início">
         <Image className="brand-logo" src="/brand/mint-logo-verde-profundo.svg" alt="MINT" width={75} height={31} priority />
-        <span className="brand-name">Analytics</span>
       </Link>
 
       <div className="sidebar-navigation">
