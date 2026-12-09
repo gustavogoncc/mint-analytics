@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
 import { createServerSupabaseClient, isSupabaseConfigured } from "@/lib/supabase/server";
+import { AssistantFab } from "@/components/assistant-fab";
 
 export default async function AppLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const localPreview = process.env.NODE_ENV === "development" && process.env.MINT_PREVIEW_MODE === "true";
@@ -20,6 +21,7 @@ export default async function AppLayout({ children }: Readonly<{ children: React
     <div className="app-frame">
       <AppSidebar profileName={profileName} />
       <main className="main-area">{children}</main>
+      {!localPreview && <AssistantFab />}
     </div>
   );
 }

@@ -18,7 +18,7 @@ const sections: { title: string; links: NavEntry[] }[] = [
   ] },
   { title: "ANÁLISE", links: [
     { label: "Relatórios", icon: BarChart3 },
-    { label: "Assistente", icon: MessageCircle },
+    { label: "Assistente", icon: MessageCircle, href: "/assistant" },
   ] },
 ];
 
@@ -59,7 +59,7 @@ export function AppSidebar({ profileName }: { profileName: string }) {
           <Link href="/settings" className="nav-link"><Settings2 size={16} strokeWidth={1.8} />Configurações</Link>
           <div className="nav-link disabled" aria-disabled="true"><Bell size={16} strokeWidth={1.8} />Notificações</div>
         </div>
-        <div className="help-card"><strong>Precisa de ajuda?</strong><p>Estamos preparando uma experiência simples para organizar suas finanças.</p><a href="mailto:suporte@verosoftwares.com.br"><CircleHelp size={12} style={{ verticalAlign: "-2px", marginRight: 4 }} />Fale com a equipe</a></div>
+        <div className="help-card"><strong>Precisa de ajuda?</strong><p>Estamos preparando uma experiência simples para organizar suas finanças.</p><span className="help-coming-soon"><CircleHelp size={12} style={{ verticalAlign: "-2px", marginRight: 4 }} />Canal de suporte em breve</span></div>
         <div className="profile-chip">
           <span className="profile-avatar">{initials}</span>
           <div className="profile-copy"><strong>{profileName}</strong><span>Conta pessoal</span></div>

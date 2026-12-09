@@ -43,5 +43,7 @@ Nunca use prefixo `NEXT_PUBLIC_` para segredos ou URLs de banco.
 - Criação e consulta de lançamentos de entrada e saída em `/transactions`, com status concluído ou pendente e cancelamento preservando histórico.
 - Criação de setores e categorias em `/sectors`.
 - Painel com saldo consolidado, entradas e saídas do mês e lançamentos recentes.
+- Gráfico de entradas e saídas dos últimos seis meses, distribuição mensal de despesas por setor/categoria e histórico recente detalhado.
+- Assistente flutuante local com respostas por regras para dúvidas frequentes e consultas de totais mensais por categoria/setor; não usa API externa nem envia dados para terceiros.
 
-Recorrências, orçamentos, relatórios analíticos, insights e assistente ainda não estão implementados. n8n e integrações de IA permanecem fora do escopo atual.
+Recorrências, orçamentos, relatórios analíticos e insights ainda não estão implementados. n8n e integrações de IA externa não são necessários para o assistente inicial.
