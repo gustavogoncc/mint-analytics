@@ -18,13 +18,12 @@ Aplicação web de finanças pessoais da Vero Softwares. Esta primeira etapa ent
 
 Para revisar a tela interna sem criar usuário, ative `MINT_PREVIEW_MODE="true"` no `.env` local. O modo só funciona com `next dev`, mostra uma conta de demonstração sem dados financeiros e nunca ignora autenticação em produção. Desative a variável para exigir uma sessão Supabase também durante o desenvolvimento.
 
-## Cadastro e Google
+## Cadastro e acesso
 
-- Acesse `/signup` para criar uma conta com nome, e-mail e senha. Com a confirmação de e-mail habilitada no Supabase, a pessoa confirma o link enviado antes de entrar.
-- O callback `/auth/callback` troca o código de confirmação/OAuth por uma sessão segura no servidor.
-- A migração `20261208233000_create_profile_on_signup` cria automaticamente `user_profiles` para cadastros por e-mail ou Google.
-- Para ligar o Google, crie um cliente OAuth do tipo Web no Google Cloud. Cadastre a origem da aplicação (por exemplo, `http://localhost:3000`) em *Authorized JavaScript origins* e o callback indicado pelo Supabase em *Authorized redirect URIs*. Depois, no Supabase, habilite **Authentication → Providers → Google** e informe Client ID e Client Secret. Inclua as URLs da aplicação com `/auth/callback` na lista de redirects permitidos do Supabase.
-- Documentação oficial: [Google OAuth no Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+- Acesse `/signup` para criar uma conta com nome, e-mail e senha. Com a confirmação de e-mail habilitada no Supabase, confirme o link enviado antes de entrar.
+- Acesse `/login` para entrar com o mesmo e-mail e senha.
+- O callback `/auth/callback` troca o código de confirmação por uma sessão segura no servidor.
+- A migração `20261208233000_create_profile_on_signup` cria automaticamente `user_profiles` para novos cadastros.
 
 ## Ambiente
 

@@ -124,11 +124,6 @@ a { color: inherit; text-decoration: none; }
 .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(53,159,130,.13); }
 .auth-submit { width: 100%; margin-top: 20px; }
 .auth-message { margin-top: 13px; border-radius: 8px; background: #fff4f1; padding: 10px 12px; color: #a33e32; font-size: 11px; line-height: 1.45; }
-.google-button { display: flex; width: 100%; min-height: 43px; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--text); font-size: 12px; font-weight: 650; cursor: pointer; transition: background .15s, border-color .15s; }
-.google-button:hover { border-color: #bdcfc5; background: #fbfdfb; }
-.google-button:disabled { cursor: wait; opacity: .65; }
-.auth-divider { display: flex; align-items: center; gap: 13px; margin: 20px 0 5px; color: #89958e; font-size: 10px; }
-.auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: #e8eeea; content: ""; }
 .auth-switch { margin: 19px 0 0 !important; text-align: center; }
 .auth-text-link { color: var(--green-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .auth-complete { border: 1px solid var(--border); border-radius: 12px; background: #fbfdfb; padding: 20px; }
