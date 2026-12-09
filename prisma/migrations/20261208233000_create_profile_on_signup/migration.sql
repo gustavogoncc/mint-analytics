@@ -5,14 +5,15 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
 BEGIN
-  INSERT INTO public.user_profiles (id, name)
+  INSERT INTO public.user_profiles (id, name, "updatedAt")
   VALUES (
     NEW.id,
     COALESCE(
       NULLIF(NEW.raw_user_meta_data ->> 'full_name', ''),
       NULLIF(NEW.raw_user_meta_data ->> 'name', ''),
       NULLIF(split_part(COALESCE(NEW.email, ''), '@', 1), '')
-    )
+    ),
+    NOW()
   )
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
