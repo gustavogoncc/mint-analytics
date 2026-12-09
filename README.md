@@ -13,7 +13,7 @@ Aplicação web de finanças pessoais da Vero Softwares. Esta primeira etapa ent
 1. Instale as dependências: `npm install`.
 2. Copie `.env.example` para `.env` e preencha URL e chave pública do Supabase, além das URLs do PostgreSQL.
 3. Gere o Prisma Client: `npm run db:generate`.
-4. Quando o schema estiver pronto para o banco configurado, aplique as migrações com `npm run db:migrate`.
+4. Aplique as migrações com `npm run db:migrate` usando `DIRECT_URL` apontando para o projeto Supabase correto. A migração `20261209120000_finance_core` cria setores, categorias e lançamentos com isolamento por usuário. Em produção, aplique migrações antes de publicar a versão que depende delas.
 5. Inicie o app: `npm run dev` e abra `http://localhost:3000`.
 
 Para revisar a tela interna sem criar usuário, ative `MINT_PREVIEW_MODE="true"` no `.env` local. O modo só funciona com `next dev`, mostra uma conta de demonstração sem dados financeiros e nunca ignora autenticação em produção. Desative a variável para exigir uma sessão Supabase também durante o desenvolvimento.
@@ -36,6 +36,12 @@ Para revisar a tela interna sem criar usuário, ative `MINT_PREVIEW_MODE="true"`
 
 Nunca use prefixo `NEXT_PUBLIC_` para segredos ou URLs de banco.
 
-## Escopo desta etapa
+## Recursos disponíveis
 
-Inclui a fundação, identidade visual Mint, login, cadastro e autenticação Supabase. Lançamentos, recorrências, orçamentos, relatórios, insights e assistente aparecem como próximos módulos e ainda não processam dados.
+- Cadastro e autenticação com Supabase.
+- Saldo inicial configurável em `/settings`.
+- Criação e consulta de lançamentos de entrada e saída em `/transactions`, com status concluído ou pendente e cancelamento preservando histórico.
+- Criação de setores e categorias em `/sectors`.
+- Painel com saldo consolidado, entradas e saídas do mês e lançamentos recentes.
+
+Recorrências, orçamentos, relatórios analíticos, insights e assistente ainda não estão implementados. n8n e integrações de IA permanecem fora do escopo atual.

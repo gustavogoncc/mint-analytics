@@ -11,8 +11,8 @@ type NavEntry = { label: string; icon: LucideIcon; href?: string; active?: boole
 const sections: { title: string; links: NavEntry[] }[] = [
   { title: "INÍCIO", links: [{ label: "Visão geral", href: "/dashboard", icon: LayoutDashboard, active: true }] },
   { title: "ORGANIZAÇÃO", links: [
-    { label: "Lançamentos", icon: ArrowDownUp },
-    { label: "Setores e categorias", icon: Tags },
+    { label: "Lançamentos", icon: ArrowDownUp, href: "/transactions" },
+    { label: "Setores e categorias", icon: Tags, href: "/sectors" },
     { label: "Recorrências", icon: WalletCards },
     { label: "Orçamentos", icon: Wallet },
   ] },
@@ -32,6 +32,7 @@ export function AppSidebar({ profileName }: { profileName: string }) {
         <span className="brand-name">Analytics</span>
       </Link>
 
+      <div className="sidebar-navigation">
       {sections.map((section) => (
         <div key={section.title} style={{ marginBottom: 23 }}>
           <div className="nav-label">{section.title}</div>
@@ -51,10 +52,11 @@ export function AppSidebar({ profileName }: { profileName: string }) {
           </nav>
         </div>
       ))}
+      </div>
 
       <div className="sidebar-footer">
         <div className="nav-list">
-          <div className="nav-link disabled" aria-disabled="true"><Settings2 size={16} strokeWidth={1.8} />Configurações</div>
+          <Link href="/settings" className="nav-link"><Settings2 size={16} strokeWidth={1.8} />Configurações</Link>
           <div className="nav-link disabled" aria-disabled="true"><Bell size={16} strokeWidth={1.8} />Notificações</div>
         </div>
         <div className="help-card"><strong>Precisa de ajuda?</strong><p>Estamos preparando uma experiência simples para organizar suas finanças.</p><a href="mailto:suporte@verosoftwares.com.br"><CircleHelp size={12} style={{ verticalAlign: "-2px", marginRight: 4 }} />Fale com a equipe</a></div>

@@ -8,14 +8,69 @@ datasource db {
 }
 
 model UserProfile {
-  id                 String    @id @db.Uuid
+  id                 String        @id @db.Uuid
   name               String?
-  currency           String    @default("BRL") @db.VarChar(3)
-  timezone           String    @default("America/Recife")
-  openingBalance     Decimal   @default(0) @db.Decimal(14, 2)
-  openingBalanceDate DateTime? @db.Date
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  currency           String        @default("BRL") @db.VarChar(3)
+  timezone           String        @default("America/Recife")
+  openingBalance     Decimal       @default(0) @db.Decimal(14, 2)
+  openingBalanceDate DateTime?     @db.Date
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  sectors            Sector[]
+  categories         Category[]
+  transactions       Transaction[]
 
   @@map("user_profiles")
+}
+
+model Sector {
+  id        String     @id @default(uuid()) @db.Uuid
+  userId    String     @db.Uuid
+  name      String     @db.VarChar(80)
+  archived  Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  user      UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories Category[]
+
+  @@unique([id, userId])
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("sectors")
+}
+
+model Category {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String      @db.Uuid
+  sectorId  String?     @db.Uuid
+  name      String      @db.VarChar(80)
+  archived  Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  user      UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sector    Sector?     @relation(fields: [sectorId, userId], references: [id, userId], onDelete: Restrict)
+  transactions Transaction[]
+
+  @@unique([id, userId])
+  @@unique([userId, sectorId, name])
+  @@index([userId])
+  @@map("categories")
+}
+
+model Transaction {
+  id          String       @id @default(uuid()) @db.Uuid
+  userId      String       @db.Uuid
+  categoryId  String?      @db.Uuid
+  description String       @db.VarChar(160)
+  amount      Decimal      @db.Decimal(14, 2)
+  type        String       @db.VarChar(10)
+  status      String       @default("PAID") @db.VarChar(10)
+  date        DateTime     @db.Date
+  notes       String?      @db.VarChar(500)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  user        UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    Category?    @relation(fields: [categoryId, userId], references: [id, userId], onDelete: Restrict)
+
+  @@index([userId, date])
+  @@index([userId, type, date])
+  @@map("transactions")
 }
